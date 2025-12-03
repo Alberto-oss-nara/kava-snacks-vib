@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAVA SNACKS VIBE | ¡Picante y Delicioso!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores cariturescos */
+        :root {
+            --color-primary: #0A0A0A;     /* Negro principal */
+            --color-secondary: #FF4081;    /* Rosa vibrante */
+            --color-accent: #FFEB3B;       /* Amarillo brillante */
+            --color-highlight: #00E5FF;    /* Cian neón */
+            --color-success: #76FF03;      /* Verde limón */
+            --color-text: #FFFFFF;         /* Texto blanco */
+            --color-card: #1E1E1E;         /* Fondo de tarjetas */
+            --color-border: #FF4081;       /* Bordes rosas */
+        }
+        
+        /* Reset y estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Neue', 'Segoe UI', cursive, sans-serif;
+        }
+        
+        body {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        /* Animaciones divertidas */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(5deg);
+            }
+            75% {
+                transform: rotate(-5deg);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+            66% {
+                transform: translateY(5px) rotate(-5deg);
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Estilos del encabezado */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 3px solid var(--color-border);
+            box-shadow: 0 5px 20px rgba(255, 64, 129, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--color-secondary), var(--color-highlight));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--color-primary);
+            border: 3px solid var(--color-accent);
+            animation: bounce 3s infinite;
+        }
+        
+        .logo-text h1 {
+            font-size: 32px;
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-highlight), var(--color-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            color: var(--color-accent);
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        
+        /* Navegación */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 10px 15px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            background-color: rgba(255, 64, 129, 0.2);
+            border: 2px solid transparent;
+        }
+        
+        nav ul li a:hover {
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            border-color: var(--color-accent);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: 140px;
+            background: linear-gradient(135deg, 
+                var(--color-primary) 0%, 
+                rgba(255, 64, 129, 0.1) 50%, 
+                var(--color-primary) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="chili" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10,5 Q15,0 20,5 Q15,10 10,5" fill="%23FF4081" opacity="0.2"/></pattern></defs><rect width="100" height="100" fill="url(%23chili)"/></svg>');
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+            animation: slideIn 1s ease-out;
+        }
+        
+        .hero h2 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            color: var(--color-accent);
+            line-height: 1.2;
+            text-shadow: 3px 3px 0px var(--color-secondary);
+        }
+        
+        .hero h2 span {
+            color: var(--color-highlight);
+            display: block;
+            font-size: 60px;
+            animation: bounce 2s infinite;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: var(--color-text);
+            max-width: 600px;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--color-success);
+        }
+        
+        /* Botones */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-highlight));
+            color: var(--color-primary);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+            border: 3px solid var(--color-accent);
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 64, 129, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 30px rgba(255, 64, 129, 0.6);
+            background: linear-gradient(90deg, var(--color-highlight), var(--color-secondary));
+        }
+        
+        /* Sección Misión y Visión */
+        .mission-vision {
+            background-color: var(--color-primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-vision::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--color-secondary) 0%, transparent 70%);
+            opacity: 0.1;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 42px;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--color-accent);
+            text-shadow: 2px 2px 0px var(--color-secondary);
+        }
+        
+        .section-title h2::after {
+            content: '🌶️';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            animation: shake 1s infinite;
+        }
+        
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .mv-card {
+            background-color: var(--color-card);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(255, 64, 129, 0.2);
+            border: 3px solid var(--color-border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mv-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 64, 129, 0.4);
+            border-color: var(--color-accent);
+        }
+        
+        .mv-card::before {
+            content: '🌶️';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 40px;
+            opacity: 0.3;
+            animation: float 3s infinite;
+        }
+        
+        .mv-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--color-highlight);
+            border-bottom: 3px dotted var(--color-success);
+            padding-bottom: 10px;
+        }
+        
+        .mv-card p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--color-text);
+        }
+        
+        /* Sección Productos */
+        .products-section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .products-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--color-highlight) 0%, transparent 70%);
+            opacity: 0.2;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--color-card);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 25px rgba(255, 64, 129, 0.2);
+            border: 3px solid var(--color-border);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(255, 64, 129, 0.4);
+            border-color: var(--color-accent);
+        }
+        
+        .product-card::before {
+            content: '🌶️';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 24px;
+            color: var(--color-secondary);
+            animation: shake 1s infinite;
+        }
+        
+        .product-card::after {
+            content: '🌶️';
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: var(--color-accent);
+            animation: shake 1s infinite reverse;
+        }
+        
+        .product-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--color-highlight);
+            text-shadow: 1px 1px 0px var(--color-secondary);
+        }
+        
+        .product-card p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--color-text);
+        }
+        
+        /* Chiles animados en productos */
+        .chili {
+            font-size: 40px;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 2s infinite;
+            color: var(--color-secondary);
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Sección Características */
+        .features {
+            background-color: var(--color-primary);
+            position: relative;
+        }
+        
+        .features::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+            opacity: 0.1;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--color-card);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(255, 235, 59, 0.2);
+            border: 3px solid var(--color-accent);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 235, 59, 0.4);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--color-highlight);
+            animation: float 3s infinite;
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--color-success);
+        }
+        
+        .feature-card ul {
+            list-style: none;
+        }
+        
+        .feature-card ul li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+            color: var(--color-text);
+        }
+        
+        .feature-card ul li::before {
+            content: '🔥';
+            position: absolute;
+            left: 0;
+            color: var(--color-secondary);
+            font-size: 20px;
+        }
+        
+        /* Sección Contacto */
+        .contact-section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--color-success) 0%, transparent 70%);
+            opacity: 0.1;
+            transform: translate(-50%, -50%);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-card {
+            background-color: var(--color-card);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2);
+            border: 3px solid var(--color-highlight);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px) rotate(-2deg);
+            box-shadow: 0 20px 40px rgba(0, 229, 255, 0.4);
+        }
+        
+        .contact-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--color-accent);
+            animation: bounce 2s infinite;
+        }
+        
+        .contact-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--color-highlight);
+        }
+        
+        .contact-card a {
+            color: var(--color-success);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: block;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: rgba(118, 255, 3, 0.1);
+        }
+        
+        .contact-card a:hover {
+            color: var(--color-accent);
+            background-color: rgba(255, 64, 129, 0.2);
+            transform: scale(1.1);
+        }
+        
+        /* Pie de página */
+        footer {
+            background-color: var(--color-primary);
+            padding: 60px 0 20px;
+            border-top: 3px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: var(--color-accent);
+            position: relative;
+            padding-bottom: 10px;
+            text-shadow: 2px 2px 0px var(--color-secondary);
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-highlight), var(--color-success));
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: block;
+            padding: 5px 0;
+            border-left: 3px solid transparent;
+            padding-left: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-highlight);
+            border-left-color: var(--color-success);
+            padding-left: 15px;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-card);
+            border-radius: 50%;
+            color: var(--color-text);
+            font-size: 24px;
+            transition: all 0.3s;
+            border: 2px solid var(--color-highlight);
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-highlight));
+            color: var(--color-primary);
+            transform: scale(1.2) rotate(15deg);
+            border-color: var(--color-accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 2px dashed var(--color-highlight);
+            font-size: 16px;
+            color: var(--color-text);
+        }
+        
+        .copyright span {
+            color: var(--color-accent);
+            font-weight: bold;
+            text-shadow: 1px 1px 0px var(--color-secondary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 42px;
+            }
+            
+            .hero h2 span {
+                font-size: 48px;
+            }
+            
+            .section-title h2 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero {
+                padding-top: 160px;
+                text-align: center;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero h2 span {
+                font-size: 42px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .mv-card, .product-card, .contact-card {
+                padding: 25px 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 30px;
+            }
+            
+            .hero h2 span {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .mission-vision-grid, .products-grid, .contact-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 18px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-pepper-hot"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>KAVA SNACKS</h1>
+                        <p>¡PICANTE Y DIVERTIDO!</p>
+                    </div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">INICIO</a></li>
+                        <li><a href="#mision">MISIÓN</a></li>
+                        <li><a href="#productos">PRODUCTOS</a></li>
+                        <li><a href="#caracteristicas">CARACTERÍSTICAS</a></li>
+                        <li><a href="#contacto">CONTACTO</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h2>¡SNACKS CREATIVOS<br><span>PARA UNA EXPERIENCIA ÚNICA!</span></h2>
+                <p>Kava Snacks Vibe combina recetas originales, presentaciones estéticas y marketing digital para ofrecer una experiencia gastronómica moderna dirigida al público joven. ¡Todo con un toque picante y divertido!</p>
+                <a href="#productos" class="cta-button">¡QUIERO PROBAR! 🌶️</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Misión y Visión -->
+    <section class="mission-vision" id="mision">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestra Esencia</h2>
+            </div>
+            
+            <div class="mission-vision-grid">
+                <div class="mv-card">
+                    <h3>Misión</h3>
+                    <p>Ofrecer snacks creativos, deliciosos y accesibles, diseñados para brindar una experiencia única que combine sabor, estética visual y una atención al cliente rápida y eficiente, utilizando el marketing digital como herramienta principal para conectar con los consumidores.</p>
+                </div>
+                
+                <div class="mv-card">
+                    <h3>Visión</h3>
+                    <p>Convertirnos en la marca líder de snacks preparados en la región, reconocida por su innovación constante, su fuerte identidad juvenil, su calidad en cada producto y su capacidad para adaptarse a las tendencias digitales y gastronómicas del mercado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Productos -->
+    <section class="products-section" id="productos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Productos Picantes</h2>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Tostitos Preparados -->
+                <div class="product-card">
+                    <span class="chili">🌶️</span>
+                    <h3>Tostitos Preparados</h3>
+                    <p>Deliciosos tostitos con nuestros sabores exclusivos y presentación visualmente atractiva.</p>
+                </div>
+                
+                <!-- Cacahuates preparados -->
+                <div class="product-card">
+                    <span class="chili">🌶️</span>
+                    <h3>Cacahuates Preparados</h3>
+                    <p>Cacahuates con aderezos especiales y combinaciones únicas de sabores picantes.</p>
+                </div>
+                
+                <!-- Gomitas enchiladas -->
+                <div class="product-card">
+                    <span class="chili">🌶️</span>
+                    <h3>Gomitas Enchiladas</h3>
+                    <p>La combinación perfecta entre dulce y picante que está causando sensación.</p>
+                </div>
+                
+                <!-- Jugo Boing Preparado -->
+                <div class="product-card">
+                    <span class="chili">🌶️</span>
+                    <h3>Jugo Boing Preparado</h3>
+                    <p>Refrescantes combinaciones de jugos con un toque especial y picante.</p>
+                </div>
+                
+                <!-- Papitas naturales -->
+                <div class="product-card">
+                    <span class="chili">🌶️</span>
+                    <h3>Papitas Naturales</h3>
+                    <p>Papitas naturales con nuestros aderezos secretos y presentación estética.</p>
+                </div>
+                
+                <!-- Tosti elotes -->
+                <div class="product-card">
+                    <span class="chili">🌶️</span>
+                    <h3>Tosti Elotes</h3>
+                    <p>Una deliciosa combinación de tostitos con el sabor tradicional del elote picante.</p>
+                </div>
+                
+                <!-- Esquites -->
+                <div class="product-card">
+                    <span class="chili">🌶️</span>
+                    <h3>Esquites</h3>
+                    <p>Esquites tradicionales preparados con nuestras recetas creativas y modernas.</p>
+                </div>
+                
+                <!-- Elote entero -->
+                <div class="product-card">
+                    <span class="chili">🌶️</span>
+                    <h3>Elote Entero</h3>
+                    <p>Elote entero con todos los ingredientes tradicionales y un toque especial picante.</p>
+                </div>
+                
+                <!-- Pepihuates -->
+                <div class="product-card">
+                    <span class="chili">🌶️</span>
+                    <h3>Pepihuates</h3>
+                    <p>La mezcla perfecta de pepitas y cacahuates con sabores únicos y especiales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Características -->
+    <section class="features" id="caracteristicas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Características Principales</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌶️🔥</div>
+                    <h3>Recetas Originales</h3>
+                    <ul>
+                        <li>Combinaciones únicas que diferencian la marca</li>
+                        <li>Sabores innovadores y creativos</li>
+                        <li>Fusión de tradición y modernidad</li>
+                        <li>¡Todo con toque picante!</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎨📸</div>
+                    <h3>Presentación Estética</h3>
+                    <ul>
+                        <li>Diseñadas para fotografiarse bien</li>
+                        <li>Destacan en redes sociales</li>
+                        <li>Visualmente atractivas</li>
+                        <li>Colores vibrantes y llamativos</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📦✨</div>
+                    <h3>Porciones Generosas</h3>
+                    <ul>
+                        <li>Cantidad adecuada que satisface</li>
+                        <li>Excelente relación calidad-precio</li>
+                        <li>Valor agregado en cada compra</li>
+                        <li>¡Te dejarán con ganas de más!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section class="contact-section" id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contáctanos</h2>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>Síguenos para ver nuestro contenido diario</p>
+                    <a href="https://www.instagram.com/kava_snacks_vibe?igsh=b3J3eWtzZGh2amJz&utm_source=qr" target="_blank">@kava_snacks_vibe 🌶️</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-facebook"></i>
+                    </div>
+                    <h3>Facebook</h3>
+                    <p>Conéctate con nosotros en Facebook</p>
+                    <a href="https://www.facebook.com/share/17Wznn4u1G/?mibextid=LQQJ4d" target="_blank">Kava Snacks Vibe 🔥</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Correo Electrónico</h3>
+                    <p>Escritos para consultas o colaboraciones</p>
+                    <a href="mailto:kavasnacksvibe@gmail.com">kavasnacksvibe@gmail.com ✨</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p>Realiza pedidos o consultas por WhatsApp</p>
+                    <a href="https://wa.me/526981133706" target="_blank">+52 698 113 3706 📱</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>KAVA SNACKS VIBE</h3>
+                    <p>Un emprendimiento innovador dedicado a la venta de snacks preparados, bebidas modernas y antojitos populares entre el público joven. ¡Todo con sabor y diversión!</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/kava_snacks_vibe?igsh=b3J3eWtzZGh2amJz&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/17Wznn4u1G/?mibextid=LQQJ4d" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="mailto:kavasnacksvibe@gmail.com"><i class="fas fa-envelope"></i></a>
+                        <a href="https://wa.me/526981133706" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>PRODUCTOS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#productos">Tostitos Preparados 🌶️</a></li>
+                        <li><a href="#productos">Cacahuates Preparados 🌶️</a></li>
+                        <li><a href="#productos">Gomitas Enchiladas 🌶️</a></li>
+                        <li><a href="#productos">Jugo Boing Preparado 🌶️</a></li>
+                        <li><a href="#productos">Papitas Naturales 🌶️</a></li>
+                        <li><a href="#productos">Tosti Elotes 🌶️</a></li>
+                        <li><a href="#productos">Esquites 🌶️</a></li>
+                        <li><a href="#productos">Elote Entero 🌶️</a></li>
+                        <li><a href="#productos">Pepihuates 🌶️</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>INFORMACIÓN</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio 🏠</a></li>
+                        <li><a href="#mision">Misión y Visión 🌟</a></li>
+                        <li><a href="#productos">Nuestros Productos 🍿</a></li>
+                        <li><a href="#caracteristicas">Características ✨</a></li>
+                        <li><a href="#contacto">Contacto 📞</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; <span>KAVA SNACKS VIBE</span>. Todos los derechos reservados. | ¡Snacks Picantes y Divertidos! 🌶️🔥</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación suave
+        document.querySelectorAll('nav a, .cta-button, .footer-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animación de chiles aleatorios en el fondo
+        function createFloatingChili() {
+            const chili = document.createElement('div');
+            chili.innerHTML = '🌶️';
+            chili.style.position = 'fixed';
+            chili.style.fontSize = Math.random() * 30 + 20 + 'px';
+            chili.style.left = Math.random() * 100 + 'vw';
+            chili.style.top = '100vh';
+            chili.style.opacity = '0.3';
+            chili.style.zIndex = '-1';
+            chili.style.pointerEvents = 'none';
+            chili.style.animation = `float ${Math.random() * 10 + 10}s linear infinite`;
+            document.body.appendChild(chili);
+            
+            // Remover después de la animación
+            setTimeout(() => {
+                chili.remove();
+            }, 15000);
+        }
+        
+        // Crear chiles flotantes cada segundo
+        setInterval(createFloatingChili, 1000);
+        
+        // Efecto hover en tarjetas de productos
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const chili = this.querySelector('.chili');
+                if(chili) {
+                    chili.style.animation = 'shake 0.5s infinite';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const chili = this.querySelector('.chili');
+                if(chili) {
+                    chili.style.animation = 'bounce 2s infinite';
+                }
+            });
+        });
+        
+        // Efecto en botones de redes sociales
+        document.querySelectorAll('.social-links a').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.animation = 'bounce 0.5s infinite';
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                this.style.animation = '';
+            });
+        });
+        
+        // Cambio de color en header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = 'rgba(10, 10, 10, 0.98)';
+                header.style.boxShadow = '0 5px 20px rgba(255, 64, 129, 0.5)';
+            } else {
+                header.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
+                header.style.boxShadow = '0 5px 20px rgba(255, 64, 129, 0.3)';
+            }
+        });
+        
+        // Efecto de confeti al hacer clic en el CTA
+        document.querySelector('.cta-button').addEventListener('click', function(e) {
+            if(this.getAttribute('href').startsWith('#')) {
+                // Crear chiles de confeti
+                for(let i = 0; i < 20; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.innerHTML = '🌶️';
+                    confetti.style.position = 'fixed';
+                    confetti.style.fontSize = '25px';
+                    confetti.style.left = e.clientX + 'px';
+                    confetti.style.top = e.clientY + 'px';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.animation = `confettiFall ${Math.random() * 2 + 1}s linear forwards`;
+                    document.body.appendChild(confetti);
+                    
+                    // Remover después de la animación
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 2000);
+                }
+            }
+        });
+        
+        // Añadir animación de confeti
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes confettiFall {
+                0% {
+                    transform: translate(0, 0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(${Math.random() * 200 - 100}px, 100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
